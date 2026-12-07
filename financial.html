@@ -7528,12 +7528,12 @@ Complaints are free-text. The same issue is expressed in various ways by custome
 <p><strong>Questions this project answers</strong></p>
 <ul>
 <li>If a person writes a complaint about a product, is it possible to predict the type of product from the text?</li>
-<li>Whcch traditional model perform best?</li>
+<li>Which traditional model perform best?</li>
 <li>Is performance consistent in all categories?</li>
 <li>What types of complaints are most frequently misclassified?</li>
 <li>Could the model support staff with initial complaint routing?</li>
 </ul>
-<p><strong>1.3 Objectives</strong></p>
+<p><strong>1.3 Objectives</strong> As a Machine Learning Consultant, the objective is to design and develop an NLP-based classification system that can support the initial routing of consumer financial complaints. The project focuses on achieving the following objectives:</p>
 <ol>
 <li>Explore and clean the data</li>
 <li>Check for imbalance, missing values and length of text.</li>
@@ -7588,7 +7588,7 @@ Finally, the system predicts the complaint's product category, which can support
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -7606,17 +7606,16 @@ Finally, the system predicts the complaint's product category, which can support
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># load dataset</span>
-<span class="n">data_frme</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"complaints_processed.csv"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">data_frme</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"complaints_processed.csv"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"shape of data set:"</span><span class="p">,</span> <span class="n">data_frme</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">name of columns in dataset:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data_frme</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 
-<span class="n">display</span><span class="p">(</span><span class="n">data_frme</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="n">display</span><span class="p">(</span><span class="n">data_frme</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7675,24 +7674,6 @@ name of columns in dataset:
 <td>credit_card</td>
 <td>forwarded message date tue subject please inve...</td>
 </tr>
-<tr>
-<th>2</th>
-<td>2</td>
-<td>retail_banking</td>
-<td>forwarded message cc sent friday pdt subject f...</td>
-</tr>
-<tr>
-<th>3</th>
-<td>3</td>
-<td>credit_reporting</td>
-<td>payment history missing credit report speciali...</td>
-</tr>
-<tr>
-<th>4</th>
-<td>4</td>
-<td>credit_reporting</td>
-<td>payment history missing credit report made mis...</td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -7728,11 +7709,10 @@ name of columns in dataset:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#  Detect the columns</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">column_name_normalisation</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">column_name_normalisation</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^a-z0-9]+"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
 
 
@@ -7808,7 +7788,7 @@ Target column detected: product
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Create a working dataset</span>
@@ -7943,7 +7923,7 @@ Product categories count: 5
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Check missing values and duplicates</span>
@@ -8005,10 +7985,10 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Examine the target distribution</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># analysing the target distribution</span>
 
 <span class="n">class_counts</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 
@@ -8187,7 +8167,7 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Analyse complaint length</span>
@@ -8330,11 +8310,10 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Clean the complaint text</span>
-
 <span class="k">def</span><span class="w"> </span><span class="nf">clean_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
     <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
@@ -8345,7 +8324,6 @@ count for duplicate narratives, regardless of label:
         <span class="n">text</span>
     <span class="p">)</span>
 
-    <span class="c1"># Replace repeated whitespace with a single space.</span>
     <span class="n">text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
@@ -8434,10 +8412,10 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Remove exact duplicate complaint text and label combinations</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Removing exact duplicate complaint text and label</span>
 
 <span class="n">rows_before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
@@ -8504,7 +8482,7 @@ Records belonging to conflicting narratives: 376
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Keep conflicting records separately for data quality analysis</span>
@@ -8551,7 +8529,7 @@ Remaining duplicate narratives: 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Check the final class distribution after duplicate removal</span>
@@ -8668,18 +8646,15 @@ Remaining duplicate narratives: 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Divide data into training and testing sets</span>
-<span class="c1"># Keep identical complaint narratives in the same group</span>
-
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Keep identical complaint narratives in the same group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span>
 
 <span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span>
 <span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
 
-<span class="c1"># Five folds give approximately 80% training and 20% testing</span>
 <span class="n">splitter</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span>
     <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
     <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -8699,7 +8674,7 @@ Remaining duplicate narratives: 0
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Training examples:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Test examples:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">))</span>
 
-<span class="c1"># Verify that identical complaint narratives do not overlap</span>
+<span class="c1"># Verifing that identical complaint narratives do not overlap</span>
 <span class="n">overlap</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">X_test</span><span class="p">))</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Duplicate narratives across train and test:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">overlap</span><span class="p">))</span>
@@ -8773,7 +8748,7 @@ Name: proportion, dtype: float64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The final modelling dataset contains 124,300 records. It is divided into 99,439 training records and 24,861 testing records, following an approximately 80:20 ratio. StratifiedGroupKFold is used to maintain a similar distribution of product categories. The check confirms that no identical complaint narratives appear in both datasets. The training data is used for model development, while the test data is kept separate for final evaluation.</p>
+<p>The final modelling dataset contains 124,300 records. It is divided into 99,439 training records and 24,861 testing records, following an approximately 80:20 ratio. The training data is used for model development, while the test data is kept separate for final evaluation.</p>
 <p>Since duplicate narratives were removed before splitting, each remaining complaint is unique. Grouping by complaint text is therefore an additional precaution, although it is not strictly necessary for the final dataset.</p>
 </div>
 </div>
@@ -8794,23 +8769,20 @@ Name: proportion, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
 
-<span class="c1"># Create the TF-IDF feature extractor</span>
 <span class="n">tfidf</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">(</span>
     <span class="n">max_features</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span>
-    <span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
     <span class="n">min_df</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
     <span class="n">sublinear_tf</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 
-<span class="c1"># Learn TF-IDF features from the training text only</span>
 <span class="n">X_train_tfidf</span> <span class="o">=</span> <span class="n">tfidf</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_train</span><span class="p">)</span>
 
-<span class="c1"># Apply the same learned features to test text</span>
 <span class="n">X_test_tfidf</span> <span class="o">=</span> <span class="n">tfidf</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Training TF-IDF shape:"</span><span class="p">,</span> <span class="n">X_train_tfidf</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -8867,32 +8839,10 @@ Number of vocabulary terms: 50000
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="9.-Build-and-compare-machine-learning-models">9. Build and compare machine-learning models<a class="anchor-link" href="#9.-Build-and-compare-machine-learning-models">¶</a></h1><h1 id="9.1-Models-to-compare">9.1 Models to compare<a class="anchor-link" href="#9.1-Models-to-compare">¶</a></h1><table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Why include it</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Majority baseline</td>
-<td>Simple reference score</td>
-</tr>
-<tr>
-<td>Multinomial Naive Bayes</td>
-<td>Fast classic text classifier</td>
-</tr>
-<tr>
-<td>Logistic Regression</td>
-<td>Strong linear model for text</td>
-</tr>
-<tr>
-<td>Linear SVM</td>
-<td>Often works well with sparse TF-IDF features</td>
-</tr>
-</tbody>
-</table>
+<h1 id="9.-Build-and-compare-machine-learning-models">9. Build and compare machine-learning models<a class="anchor-link" href="#9.-Build-and-compare-machine-learning-models">¶</a></h1><h1 id="9.1-Models-to-compare">9.1 Models to compare<a class="anchor-link" href="#9.1-Models-to-compare">¶</a></h1><p>Majority baseline - Simple reference score
+Multinomial Naive Bayes - Fast classic text classifier
+Logistic Regression - Strong linear model for text
+Linear SVM - Often works well with sparse TF-IDF features</p>
 </div>
 </div>
 </div>
@@ -8901,19 +8851,17 @@ Number of vocabulary terms: 50000
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Define the models</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyClassifier</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSVC</span>
 
-<span class="n">models</span> <span class="o">=</span> <span class="p">{</span>
+<span class="n">model_lst</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"Majority baseline"</span><span class="p">:</span> <span class="n">Pipeline</span><span class="p">([</span>
         <span class="p">(</span><span class="s2">"tfidf"</span><span class="p">,</span> <span class="n">TfidfVectorizer</span><span class="p">(</span>
             <span class="n">max_features</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span>
@@ -8974,7 +8922,7 @@ Number of vocabulary terms: 50000
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>9.2 What are the reasons for using a majority baseline?</strong></p>
-<p>The majority baseline always predicts the most common complaint category without analysing the complaint text. It provides a simple reference point for evaluating the other models. The machine-learning models should perform better than this baseline to demonstrate that the complaint text contains useful information for predicting product categories.</p>
+<p>The majority baseline always predicts the most common complaint category without analysing the complaint text.</p>
 </div>
 </div>
 </div>
@@ -8983,12 +8931,10 @@ Number of vocabulary terms: 50000
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Compare models using group-based cross-validation</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span><span class="p">,</span> <span class="n">cross_validate</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span><span class="p">,</span> <span class="n">cross_validate</span>
 
 <span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span>
     <span class="n">n_splits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
@@ -9004,7 +8950,7 @@ Number of vocabulary terms: 50000
 
 <span class="n">cv_results</span> <span class="o">=</span> <span class="p">[]</span>
 
-<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">model_lst</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Evaluating:"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 
     <span class="n">scores</span> <span class="o">=</span> <span class="n">cross_validate</span><span class="p">(</span>
@@ -9147,12 +9093,12 @@ Evaluating: Linear SVM
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Train the selected model</span>
 <span class="n">best_model_name</span> <span class="o">=</span> <span class="n">cv_table</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"model"</span><span class="p">]</span>
-<span class="n">best_model</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="n">best_model_name</span><span class="p">]</span>
+<span class="n">best_model</span> <span class="o">=</span> <span class="n">model_lst</span><span class="p">[</span><span class="n">best_model_name</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Model Selected:"</span><span class="p">,</span> <span class="n">best_model_name</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Mean cross-validation macro-F1:"</span><span class="p">,</span>
@@ -9188,12 +9134,10 @@ Final test evaluation completed.
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Calculate evaluation metrics</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">accuracy_score</span><span class="p">,</span>
     <span class="n">precision_recall_fscore_support</span><span class="p">,</span>
     <span class="n">classification_report</span>
@@ -9339,7 +9283,7 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Visualise the confusion matrix</span>
@@ -9407,12 +9351,10 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Inspect incorrect predictions</span>
-
-<span class="n">error_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">error_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"text"</span><span class="p">:</span> <span class="n">X_test</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
     <span class="s2">"actual"</span><span class="p">:</span> <span class="n">y_test</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
     <span class="s2">"predicted"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y_pred</span><span class="p">)</span>
@@ -9692,12 +9634,10 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Tune Logistic Regression using group-based cross-validation</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span><span class="p">,</span> <span class="n">StratifiedGroupKFold</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span><span class="p">,</span> <span class="n">StratifiedGroupKFold</span>
 
 <span class="n">lr_pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
     <span class="p">(</span><span class="s2">"tfidf"</span><span class="p">,</span> <span class="n">TfidfVectorizer</span><span class="p">(</span>
@@ -9827,163 +9767,6 @@ GridSearchCV tested three regularisation values (0.25, 1.0 and 4.0) for Logistic
 <h1 id="16.-References-(Harvard)">16. References (Harvard)<a class="anchor-link" href="#16.-References-(Harvard)">¶</a></h1><p>Shashwatwork (n.d.) Consumer complaints dataset for NLP. Kaggle. Available at: <a href="https://www.kaggle.com/datasets/shashwatwork/consume-complaints-dataset-fo-nlp">https://www.kaggle.com/datasets/shashwatwork/consume-complaints-dataset-fo-nlp</a> (Accessed: 18 November 2026).</p>
 <p>Scikit-learn (n.d.-a) Working with text data. Available at: <a href="https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html">https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html</a> (Accessed: 18 November 2026).</p>
 <p>Scikit-learn (n.d.-b) Tuning the hyper-parameters of an estimator. Available at: <a href="https://scikit-learn.org/stable/modules/grid_search.html">https://scikit-learn.org/stable/modules/grid_search.html</a> (Accessed: 18 November 2026).</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ab1bd79">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="17.-UI">17. UI<a class="anchor-link" href="#17.-UI">¶</a></h1><p>The notebook includes a Gradio application using the calibrated Linear SVM model. Users can enter a complaint and receive a predicted category with an estimated probability. A configurable threshold helps show the strength of the prediction, but staff should always verify it. The dataset is already preprocessed, which may affect predictions on new complaints. Probability reliability has not been independently tested, so this is only a demonstration, not a production system.</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c4b1eb3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gradio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gr</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibratedClassifierCV</span>
-
-<span class="c1"># Use the selected Linear SVM pipeline</span>
-<span class="n">svm_pipeline</span> <span class="o">=</span> <span class="n">models</span><span class="p">[</span><span class="s2">"Linear SVM"</span><span class="p">]</span>
-
-<span class="c1"># Calibrate the SVM to obtain probability estimates</span>
-<span class="n">ui_model</span> <span class="o">=</span> <span class="n">CalibratedClassifierCV</span><span class="p">(</span>
-    <span class="n">estimator</span><span class="o">=</span><span class="n">svm_pipeline</span><span class="p">,</span>
-    <span class="n">method</span><span class="o">=</span><span class="s2">"sigmoid"</span><span class="p">,</span>
-    <span class="n">cv</span><span class="o">=</span><span class="mi">3</span>
-<span class="p">)</span>
-
-<span class="c1"># Train using training data only</span>
-<span class="n">ui_model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">predict_complaint</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">confidence_threshold</span><span class="o">=</span><span class="mf">0.60</span><span class="p">):</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"Please enter a complaint text."</span>
-
-    <span class="c1"># Apply the same cleaning function used during training</span>
-    <span class="n">cleaned_text</span> <span class="o">=</span> <span class="n">clean_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">cleaned_text</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"Please enter valid complaint text."</span>
-
-    <span class="c1"># Predict the product category</span>
-    <span class="n">prediction</span> <span class="o">=</span> <span class="n">ui_model</span><span class="o">.</span><span class="n">predict</span><span class="p">([</span><span class="n">cleaned_text</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-
-    <span class="c1"># Obtain estimated probability</span>
-    <span class="n">probabilities</span> <span class="o">=</span> <span class="n">ui_model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">([</span><span class="n">cleaned_text</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">confidence</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">probabilities</span><span class="p">))</span>
-
-    <span class="c1"># Provide review guidance</span>
-    <span class="k">if</span> <span class="n">confidence</span> <span class="o">&gt;=</span> <span class="n">confidence_threshold</span><span class="p">:</span>
-        <span class="n">decision</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s2">"Stronger model signal. "</span>
-            <span class="s2">"Staff verification is still required."</span>
-        <span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">decision</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="s2">"Lower model signal. "</span>
-            <span class="s2">"Human review is recommended."</span>
-        <span class="p">)</span>
-
-    <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
-<span class="s2">### Predicted Product Category: </span><span class="si">{</span><span class="n">prediction</span><span class="si">}</span>
-
-<span class="s2">**Estimated probability:** </span><span class="si">{</span><span class="n">confidence</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span>
-
-<span class="s2">**Review guidance:** </span><span class="si">{</span><span class="n">decision</span><span class="si">}</span>
-
-<span class="s2">*Note: This is a model prediction and should not be treated</span>
-<span class="s2">as a confirmed complaint classification.*</span>
-<span class="s2">"""</span>
-
-    <span class="k">return</span> <span class="n">result</span>
-
-
-<span class="c1"># Select one real training example from each category</span>
-<span class="n">example_texts</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="nb">str</span><span class="p">(</span><span class="n">X_train</span><span class="p">[</span><span class="n">y_train</span> <span class="o">==</span> <span class="n">category</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-    <span class="k">for</span> <span class="n">category</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">y_train</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
-<span class="p">]</span>
-
-<span class="c1"># Create the Gradio interface</span>
-<span class="n">demo</span> <span class="o">=</span> <span class="n">gr</span><span class="o">.</span><span class="n">Interface</span><span class="p">(</span>
-    <span class="n">fn</span><span class="o">=</span><span class="n">predict_complaint</span><span class="p">,</span>
-
-    <span class="n">inputs</span><span class="o">=</span><span class="p">[</span>
-        <span class="n">gr</span><span class="o">.</span><span class="n">Textbox</span><span class="p">(</span>
-            <span class="n">lines</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
-            <span class="n">placeholder</span><span class="o">=</span><span class="s2">"Enter the complaint text here..."</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">"Financial Complaint"</span>
-        <span class="p">),</span>
-
-        <span class="n">gr</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span>
-            <span class="n">minimum</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
-            <span class="n">maximum</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
-            <span class="n">value</span><span class="o">=</span><span class="mf">0.60</span><span class="p">,</span>
-            <span class="n">step</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="s2">"Review Threshold"</span>
-        <span class="p">)</span>
-    <span class="p">],</span>
-
-    <span class="n">outputs</span><span class="o">=</span><span class="n">gr</span><span class="o">.</span><span class="n">Markdown</span><span class="p">(),</span>
-
-    <span class="n">title</span><span class="o">=</span><span class="s2">"Financial Complaint Classification - Linear SVM"</span><span class="p">,</span>
-
-    <span class="n">description</span><span class="o">=</span><span class="p">(</span>
-        <span class="s2">"Enter a complaint to predict its financial product category. "</span>
-        <span class="s2">"The examples below are taken from the training dataset. "</span>
-        <span class="s2">"The source dataset contains preprocessed text, so predictions "</span>
-        <span class="s2">"on newly written complaints may have different reliability. "</span>
-        <span class="s2">"Staff verification is required."</span>
-    <span class="p">),</span>
-
-    <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
-        <span class="p">[</span><span class="n">example</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">example</span> <span class="ow">in</span> <span class="n">example_texts</span>
-    <span class="p">]</span>
-<span class="p">)</span>
-
-<span class="n">demo</span><span class="o">.</span><span class="n">launch</span><span class="p">(</span><span class="n">share</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>* Running on local URL:  http://127.0.0.1:7860
-* To create a public link, set `share=True` in `launch()`.
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div><iframe allow="autoplay; camera; microphone; clipboard-read; clipboard-write;" allowfullscreen="" frameborder="0" height="500" src="http://127.0.0.1:7860/" width="100%"></iframe></div>
-</div>
-</div>
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre></pre>
-</div>
 </div>
 </div>
 </div>
