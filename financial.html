@@ -7517,11 +7517,14 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="M508-Big-Data-Analytics-%E2%80%94-NLP-project">M508 Big Data Analytics — NLP project<a class="anchor-link" href="#M508-Big-Data-Analytics-%E2%80%94-NLP-project">¶</a></h1><h2 id="Project-title:-Consumer-Financial-Complaint-Classification-Using-Natural-Language-Processing">Project title: Consumer Financial Complaint Classification Using Natural Language Processing<a class="anchor-link" href="#Project-title:-Consumer-Financial-Complaint-Classification-Using-Natural-Language-Processing">¶</a></h2><p><strong>1. Dataset selection and project objective</strong>
-<strong>Dataset:</strong> Consumer Financial Complaint Classification Using NLP.
-<strong>Source:</strong> <strong>Source:</strong> <a href="https://www.kaggle.com/datasets/shashwatwork/consume-complaints-dataset-fo-nlp">https://www.kaggle.com/datasets/shashwatwork/consume-complaints-dataset-fo-nlp</a></p>
-<p><strong>1.1 Business problem</strong>
-Banks and financial companies get thousands of complaints from people in writing regarding credit reports, debt collection, loans, cards and banking. Staff read each one, and currently determine which team to pass on to. As the volume increases, this will become slow and inconsistent which can result in a complaint going to different departments, depending on the reader.</p>
+<h1 id="M508-Big-data-Analytics-%E2%80%94-NLP-project">M508 Big data Analytics — NLP project<a class="anchor-link" href="#M508-Big-data-Analytics-%E2%80%94-NLP-project">¶</a></h1><h2 id="Project-title:-Consumer-Financial-Complaint-Classification-Using-Natural-Language-Processing">Project title: Consumer Financial Complaint Classification Using Natural Language Processing<a class="anchor-link" href="#Project-title:-Consumer-Financial-Complaint-Classification-Using-Natural-Language-Processing">¶</a></h2><p><strong>Student Name:</strong> Deepak Sindhu</p>
+<p><strong>Student Id:</strong> GH1056312</p>
+<p><strong>1. Dataset selection and project objective</strong></p>
+<p><strong>Dataset:</strong> Consumer Financial Complaint Classification Using NLP.</p>
+<p><strong>Source:</strong> <strong>Source:</strong> <a href="https://www.kaggle.com/datasets/shashwatwork/consume-complaints-dataset-fo-nlp">https://www.kaggle.com/datasets/shashwatwork/consume-complaints-dataset-fo-nlp</a></p>
+<p>GitHub URL: <a href="https://github.com/deepak324/financial_analysis/tree/final_submission">https://github.com/deepak324/financial_analysis/tree/final_submission</a></p>
+<p><strong>1.1 Business problem</strong></p>
+<p>Banks and financial companies get thousands of complaints from people in writing regarding credit reports, debt collection, loans, cards and banking. Staff read each one, and currently determine which team to pass on to. As the volume increases, this will become slow and inconsistent which can result in a complaint going to different departments, depending on the reader.</p>
 <p>This project develops an NLP system to predict most probable product category to route the complaints faster, as the text of the complaint is read.</p>
 <p><strong>1.2 Why NLP fits</strong>
 Complaints are free-text. The same issue is expressed in various ways by customers. NLP transforms the unstructured text into features to which a model can be trained.</p>
@@ -7559,7 +7562,7 @@ Complaints are free-text. The same issue is expressed in various ways by custome
 <h2 id="2.-High-Level-System-Design">2. High-Level System Design<a class="anchor-link" href="#2.-High-Level-System-Design">¶</a></h2><p>The proposed NLP system aims to automatically classify consumer financial complaints into the appropriate product categories. This helps route complaints to the relevant teams for further review. The system follows a supervised text classification approach and consists of the following stages:</p>
 <div class="jp-Mermaid"><pre class="mermaid">
 flowchart TD
-    A["Raw Consumer Complaint Text"] --&gt; B["1. Data Loading and Exploration"]
+    A["Raw Consumer Complaint Text"] --&gt; B["1. data Loading and Exploration"]
     B --&gt; C["2. Text Preprocessing"]
     C --&gt; D["3. Feature Extraction<br/>TF-IDF"]
     D --&gt; E["4. Model Training and Selection<br/>Baseline and Machine Learning Models"]
@@ -7588,14 +7591,31 @@ flowchart TD
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [63]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pnda</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dgm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfusionMatrixDisplay</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSVC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span><span class="p">,</span> <span class="n">StratifiedGroupKFold</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span><span class="p">,</span> <span class="n">cross_validate</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">accuracy_score</span><span class="p">,</span>
+    <span class="n">precision_recall_fscore_support</span><span class="p">,</span>
+    <span class="n">classification_report</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7606,10 +7626,10 @@ flowchart TD
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [64]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">data_frme</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"complaints_processed.csv"</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">data_frme</span> <span class="o">=</span> <span class="n">pnda</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"complaints_processed.csv"</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"shape of data set:"</span><span class="p">,</span> <span class="n">data_frme</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">name of columns in dataset:"</span><span class="p">)</span>
@@ -7689,7 +7709,7 @@ name of columns in dataset:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result</strong></p>
-<p>The dataset contains 162,421 records and 3 columns. These columns are an index, product category and complaint narrative. dataset contains both customer complaint text and the category needed to train our classification model.</p>
+<p>The dataset contains 162,421 records and 3 columns. These columns are an index, product category and complaint narrative.</p>
 </div>
 </div>
 </div>
@@ -7709,38 +7729,36 @@ name of columns in dataset:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [65]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [57]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Create a working dataset</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">dta_result</span> <span class="o">=</span> <span class="n">data_frme</span><span class="p">[[</span><span class="s2">"narrative"</span><span class="p">,</span> <span class="s2">"product"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">data_frme</span><span class="p">[[</span><span class="s2">"narrative"</span><span class="p">,</span> <span class="s2">"product"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">dta_result</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]</span>
 
-<span class="n">data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]</span>
-
-<span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span>
+<span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span>
     <span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
     <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
     <span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span>
+<span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span>
     <span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"string"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 <span class="p">)</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span>
-    <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">&amp;</span>
-    <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span>
-    <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span>
+<span class="n">dta_result</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span>
+    <span class="p">(</span><span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">&amp;</span>
+    <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span>
+    <span class="p">(</span><span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">)</span>
 <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"count after removing blank text or labels from rows:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Product categories count:"</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"count after removing blank text or labels from rows:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dta_result</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Product categories count:"</span><span class="p">,</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
 
-<span class="n">display</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="n">display</span><span class="p">(</span><span class="n">dta_result</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -7824,7 +7842,7 @@ Product categories count: 5
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>After removing empty complaint texts and missing labels, the dataset contains 162,411 records. This means only 10 records were removed. The dataset has five product categories. The first five examples also show that the complaint text and their corresponding labels are correctly organised for further analysis and model training.</p>
+<p>After removing empty complaint texts and missing labels, the dataset contains 162,411 records. This means only 10 records were removed. The dataset has five product categories.</p>
 </div>
 </div>
 </div>
@@ -7835,7 +7853,7 @@ Product categories count: 5
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="5.-Checks-for-data-quality-and-exploratory-data-analysis-(EDA)">5. Checks for data quality and exploratory data analysis (EDA)<a class="anchor-link" href="#5.-Checks-for-data-quality-and-exploratory-data-analysis-(EDA)">¶</a></h1><p>Before training the models, it is important to understand the dataset. Missing values, duplicate records and class imbalance can affect the reliability of the results.</p>
+<h1 id="5.-Checks-for-data-quality-and-exploratory-data-analysis-(EDA)">5. Checks for data quality and exploratory data analysis (EDA)<a class="anchor-link" href="#5.-Checks-for-data-quality-and-exploratory-data-analysis-(EDA)">¶</a></h1><p>Before training the models, it is important to understand the dataset. Missing values, duplicate records and class imbalance.</p>
 </div>
 </div>
 </div>
@@ -7844,21 +7862,20 @@ Product categories count: 5
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [66]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [58]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Check missing values and duplicates</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"value missing in dataset :"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"value missing in dataset :"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dta_result</span><span class="p">[[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">count of blank complaint narratives:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">((</span><span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">value preset for duplicate  records of text-label:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dta_result</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">count for duplicate narratives, regardless of label:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -7897,7 +7914,7 @@ count for duplicate narratives, regardless of label:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The dataset contains no missing values or blank complaint narratives after the initial cleaning. However, 37,735 rows contain duplicate text-label combinations, while 37,939 rows contain repeated complaint narratives regardless of their labels. This indicates that the dataset includes repeated complaint information. I therefore examine these duplicates before splitting the data to reduce the risk of identical complaints appearing in both training and testing.</p>
+<p>The dataset contains no missing values or blank complaint narratives. However, 37735 rows contain duplicate text-label combinations, while 37939 rows contain repeated complaint narratives regardless of their labels. This indicates that the dataset includes repeated complaint information.</p>
 </div>
 </div>
 </div>
@@ -7906,32 +7923,32 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [67]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [59]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># analysing the target distribution</span>
 
-<span class="n">class_counts</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+<span class="n">class_counts</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"As per category number of complaints :"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">class_counts</span><span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">"count"</span><span class="p">))</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"As per category Percentage value:"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span>
-    <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
     <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
     <span class="o">.</span><span class="n">to_frame</span><span class="p">(</span><span class="s2">"percentage"</span><span class="p">)</span>
 <span class="p">)</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 <span class="n">class_counts</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">)</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribution of financial complaint categories"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Product category"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of complaints"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribution of financial complaint categories"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Product category"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of complaints"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -8079,7 +8096,7 @@ count for duplicate narratives, regardless of label:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The results show that credit reporting has the highest number of complaints, with 91,172 records (56.14%). Debt collection represents 14.25%, followed by mortgages and loans at 11.69%, credit cards at 9.58%, and retail banking at 8.33%. This shows a clear class imbalance, meaning the model needs to perform well on smaller categories too.</p>
+<p>The results show that credit reporting has the highest number of complaints, with 91172 records (56.14%). Debt collection represents 14.25%, followed by mortgages and loans at 11.69%, credit cards at 9.58%, and retail banking at 8.33%. This shows a clear class imbalance, meaning the model needs to perform well on smaller categories too.</p>
 </div>
 </div>
 </div>
@@ -8088,33 +8105,33 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [68]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [60]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Analyse complaint length</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Analysing complaint length</span>
 
-<span class="n">data</span><span class="p">[</span><span class="s2">"character_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
-<span class="n">data</span><span class="p">[</span><span class="s2">"word_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+<span class="n">dta_result</span><span class="p">[</span><span class="s2">"character_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+<span class="n">dta_result</span><span class="p">[</span><span class="s2">"word_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
 
 <span class="n">display</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">[[</span><span class="s2">"character_count"</span><span class="p">,</span> <span class="s2">"word_count"</span><span class="p">]]</span>
+    <span class="n">dta_result</span><span class="p">[[</span><span class="s2">"character_count"</span><span class="p">,</span> <span class="s2">"word_count"</span><span class="p">]]</span>
     <span class="o">.</span><span class="n">describe</span><span class="p">()</span>
     <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="p">)</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 
-<span class="n">display_limit</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"word_count"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span>
+<span class="n">display_limit</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"word_count"</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span>
 
-<span class="n">data</span><span class="p">[</span><span class="s2">"word_count"</span><span class="p">]</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span>
+<span class="n">dta_result</span><span class="p">[</span><span class="s2">"word_count"</span><span class="p">]</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span>
     <span class="n">upper</span><span class="o">=</span><span class="n">display_limit</span>
 <span class="p">)</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribution of complaint length"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Number of words"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of complaints"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Distribution of complaint length"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Number of words"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of complaints"</span><span class="p">)</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -8211,7 +8228,7 @@ count for duplicate narratives, regardless of label:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The average complaint contains approximately 589 characters and 80 words. The median complaint is shorter, with 361 characters and 50 words. However, some complaints are extremely long, reaching 20,596 characters. This shows that customer complaints vary significantly in length. The model must therefore handle both short descriptions and detailed customer explanations.</p>
+<p>The average complaint contains approximately 589 characters and 80 words. The median complaint is shorter, with 361 characters and 50 words. However, some complaints are extremely long, reaching 20596 characters. This shows that customer complaints vary significantly in length.</p>
 </div>
 </div>
 </div>
@@ -8222,7 +8239,7 @@ count for duplicate narratives, regardless of label:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="6.-Text-preprocessing">6. Text preprocessing<a class="anchor-link" href="#6.-Text-preprocessing">¶</a></h1><p>In this section, I use light text preprocessing. Lowercasing and cleaning URLs is beneficial for consistency but not doing it too aggressively can lose meaning (e.g. “not authorised”). Product names and financial terms are sometimes helpful indicators and they remain.</p>
+<h1 id="6.-Text-preprocessing">6. Text preprocessing<a class="anchor-link" href="#6.-Text-preprocessing">¶</a></h1><p>I use light text preprocessing. Lowercasing and cleaning URLs is beneficial for consistency but not doing it too aggressively can lose meaning (e.g. “not authorised”). Product names and financial terms are sometimes helpful indicators and they remain.</p>
 </div>
 </div>
 </div>
@@ -8231,11 +8248,10 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [69]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [61]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Clean the complaint text</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">clean_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clean_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
     <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
     <span class="c1"># Replace URLs with a common marker.</span>
@@ -8250,10 +8266,10 @@ count for duplicate narratives, regardless of label:
     <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
 
-<span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">clean_text</span><span class="p">)</span>
+<span class="n">dta_result</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">clean_text</span><span class="p">)</span>
 
 <span class="n">display</span><span class="p">(</span>
-    <span class="n">data</span><span class="p">[[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"text_clean"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">dta_result</span><span class="p">[[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"text_clean"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -8333,31 +8349,31 @@ count for duplicate narratives, regardless of label:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [70]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [62]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Removing exact duplicate complaint text and label</span>
 
-<span class="n">rows_before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">rows_before</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dta_result</span><span class="p">)</span>
 
-<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span>
+<span class="n">dta_result</span> <span class="o">=</span> <span class="n">dta_result</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span>
     <span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]</span>
 <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="n">rows_removed</span> <span class="o">=</span> <span class="n">rows_before</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="n">rows_removed</span> <span class="o">=</span> <span class="n">rows_before</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">dta_result</span><span class="p">)</span>
 
-<span class="c1"># Check whether identical narratives have different product labels</span>
-<span class="n">label_counts</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"text_clean"</span><span class="p">)[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+<span class="c1"># Checking that identical narratives have different product labels</span>
+<span class="n">label_counts</span> <span class="o">=</span> <span class="n">dta_result</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"text_clean"</span><span class="p">)[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
 
 <span class="n">conflicting_texts</span> <span class="o">=</span> <span class="n">label_counts</span><span class="p">[</span><span class="n">label_counts</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span>
 
-<span class="n">conflicting_rows</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span>
+<span class="n">conflicting_rows</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span>
     <span class="n">conflicting_texts</span><span class="o">.</span><span class="n">index</span>
 <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Rows before duplicate removal:"</span><span class="p">,</span> <span class="n">rows_before</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Exact duplicate rows removed:"</span><span class="p">,</span> <span class="n">rows_removed</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows after duplicate removal:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows after duplicate removal:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dta_result</span><span class="p">))</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Narratives with conflicting product labels:"</span><span class="p">,</span>
       <span class="nb">len</span><span class="p">(</span><span class="n">conflicting_texts</span><span class="p">))</span>
@@ -8394,7 +8410,7 @@ Records belonging to conflicting narratives: 376
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The preprocessing step creates a cleaned version of the complaint text. It converts text into lowercase, replaces URLs and removes unnecessary extra spaces. The displayed examples show that the original and cleaned text are organised together with their labels. This helps make the text more consistent before converting it into numerical features for machine learning.</p>
+<p>The preprocessing step creates a cleaned version of the complaint text. It converts text into lowercase, replaces URLs and removes unnecessary extra spaces.</p>
 </div>
 </div>
 </div>
@@ -8403,28 +8419,28 @@ Records belonging to conflicting narratives: 376
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [71]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [63]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Keep conflicting records separately for data quality analysis</span>
 
 <span class="n">conflicting_texts</span> <span class="o">=</span> <span class="n">label_counts</span><span class="p">[</span><span class="n">label_counts</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">index</span>
 
-<span class="n">conflict_mask</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">conflicting_texts</span><span class="p">)</span>
+<span class="n">conflict_mask</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">conflicting_texts</span><span class="p">)</span>
 
-<span class="n">conflict_records</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">conflict_mask</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">conflict_records</span> <span class="o">=</span> <span class="n">dta_result</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">conflict_mask</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
 <span class="c1"># Remove ambiguous narratives from the modelling dataset</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">conflict_mask</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dta_result</span> <span class="o">=</span> <span class="n">dta_result</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">conflict_mask</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Conflicting records excluded:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">conflict_records</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Final modelling dataset:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final modelling dataset:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dta_result</span><span class="p">))</span>
 
 <span class="c1"># Confirm that each narrative now has only one label</span>
-<span class="k">assert</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span>
+<span class="k">assert</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">is_unique</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Remaining duplicate narratives:"</span><span class="p">,</span>
-      <span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+      <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -8450,18 +8466,18 @@ Remaining duplicate narratives: 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [72]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [64]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Check the final class distribution after duplicate removal</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># final class distribution after duplicate removal</span>
 
-<span class="n">final_class_counts</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
+<span class="n">final_class_counts</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 
 <span class="n">final_class_percentages</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 <span class="p">)</span>
 
-<span class="n">final_distribution</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<span class="n">final_distribution</span> <span class="o">=</span> <span class="n">pnda</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"count"</span><span class="p">:</span> <span class="n">final_class_counts</span><span class="p">,</span>
     <span class="s2">"percentage"</span><span class="p">:</span> <span class="n">final_class_percentages</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="p">})</span>
@@ -8547,7 +8563,7 @@ Remaining duplicate narratives: 0
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result</strong></p>
-<p>After removing exact duplicate narratives and excluding records with conflicting product labels, the final modelling dataset contains 124,300 complaints across five product categories. Credit reporting is the largest category, representing 45.19% of the dataset, while retail banking is the smallest at 10.83%. Some class imbalance remains, so macro-F1 is used to give equal importance to all five categories during model evaluation.</p>
+<p>After removing exact duplicate narratives and excluding records with conflicting product labels, the final modelling dataset contains 124300 complaints across five product categories. Credit reporting is the largest category, representing 45.19% of the dataset, while retail banking is the smallest at 10.83%. Some class imbalance remains, so macro-F1 is used to give equal importance to all five categories during model evaluation.</p>
 </div>
 </div>
 </div>
@@ -8558,7 +8574,7 @@ Remaining duplicate narratives: 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="7.-Divide-data-into-training-data-and-test-data">7. Divide data into training data and test data<a class="anchor-link" href="#7.-Divide-data-into-training-data-and-test-data">¶</a></h1><p>The dataset is divided into training and testing sets using an approximately 80:20 ratio. StratifiedGroupKFold maintains a similar category distribution while keeping identical complaint narratives in the same group. This helps reduce the risk of data leakage.</p>
+<h1 id="7.-Divide-data-into-training-data-and-test-data">7. Divide data into training data and test data<a class="anchor-link" href="#7.-Divide-data-into-training-data-and-test-data">¶</a></h1><p>The dataset is divided into training and testing sets using an approximately 80:20 ratio. StratifiedGroupKFold maintains a similar category distribution.</p>
 </div>
 </div>
 </div>
@@ -8567,14 +8583,11 @@ Remaining duplicate narratives: 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [73]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [65]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Keep identical complaint narratives in the same group</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span>
-
-<span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"text_clean"</span><span class="p">]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">dta_result</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
 
 <span class="n">splitter</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span>
     <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
@@ -8600,7 +8613,7 @@ Remaining duplicate narratives: 0
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Duplicate narratives across train and test:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">overlap</span><span class="p">))</span>
 
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Data leakage detected!"</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"data leakage detected!"</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Training class proportions:"</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">y_train</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
@@ -8669,8 +8682,7 @@ Name: proportion, dtype: float64</pre>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The final modelling dataset contains 124,300 records. It is divided into 99,439 training records and 24,861 testing records, following an approximately 80:20 ratio. The training data is used for model development, while the test data is kept separate for final evaluation.</p>
-<p>Since duplicate narratives were removed before splitting, each remaining complaint is unique. Grouping by complaint text is therefore an additional precaution, although it is not strictly necessary for the final dataset.</p>
+<p>The final modelling dataset contains 124300 records. It is divided into 99439 training records and 24861 testing records, following an approximately 80:20 ratio.</p>
 </div>
 </div>
 </div>
@@ -8704,17 +8716,10 @@ Linear SVM - Often works well with sparse TF-IDF features</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [74]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [66]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultinomialNB</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSVC</span>
-
-<span class="n">model_lst</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">model_lst</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"Majority baseline"</span><span class="p">:</span> <span class="n">Pipeline</span><span class="p">([</span>
         <span class="p">(</span><span class="s2">"tfidf"</span><span class="p">,</span> <span class="n">TfidfVectorizer</span><span class="p">(</span>
             <span class="n">max_features</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span>
@@ -8784,12 +8789,10 @@ Linear SVM - Often works well with sparse TF-IDF features</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [75]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [67]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedGroupKFold</span><span class="p">,</span> <span class="n">cross_validate</span>
-
-<span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span>
     <span class="n">n_splits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
     <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
@@ -8825,7 +8828,7 @@ Linear SVM - Often works well with sparse TF-IDF features</p>
         <span class="s2">"mean_weighted_f1"</span><span class="p">:</span> <span class="n">scores</span><span class="p">[</span><span class="s2">"test_weighted_f1"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
     <span class="p">})</span>
 
-<span class="n">cv_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">cv_results</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
+<span class="n">cv_table</span> <span class="o">=</span> <span class="n">pnda</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">cv_results</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
     <span class="s2">"mean_macro_f1"</span><span class="p">,</span>
     <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span>
 <span class="p">)</span>
@@ -8937,7 +8940,7 @@ Evaluating: Linear SVM
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="10.-Final-model-evaluation">10. Final model evaluation<a class="anchor-link" href="#10.-Final-model-evaluation">¶</a></h1><p>I select the model with the greatest mean macro-F1 score from cross-validation, and then retrain my model on the entire training set before performing a final test on the held-out test set. This prevents the selection of a model by merely looking at the test scores.</p>
+<h1 id="10.-Final-model-evaluation">10. Final model evaluation<a class="anchor-link" href="#10.-Final-model-evaluation">¶</a></h1><p>I select the model with the greatest mean macro-F1 score from cross-validation and then retrain my model on the entire training set before performing a final test on the held-out test set.</p>
 </div>
 </div>
 </div>
@@ -8946,7 +8949,7 @@ Evaluating: Linear SVM
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [76]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [68]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Train the selected model</span>
@@ -8987,16 +8990,10 @@ Final test evaluation completed.
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [77]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [69]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">accuracy_score</span><span class="p">,</span>
-    <span class="n">precision_recall_fscore_support</span><span class="p">,</span>
-    <span class="n">classification_report</span>
-<span class="p">)</span>
-
-<span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">accuracy</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span>
 
 <span class="n">macro_p</span><span class="p">,</span> <span class="n">macro_r</span><span class="p">,</span> <span class="n">macro_f1</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">precision_recall_fscore_support</span><span class="p">(</span>
@@ -9016,7 +9013,7 @@ Final test evaluation completed.
     <span class="p">)</span>
 <span class="p">)</span>
 
-<span class="n">final_metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
+<span class="n">final_metrics</span> <span class="o">=</span> <span class="n">pnda</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([{</span>
     <span class="s2">"accuracy"</span><span class="p">:</span> <span class="n">accuracy</span><span class="p">,</span>
     <span class="s2">"macro_precision"</span><span class="p">:</span> <span class="n">macro_p</span><span class="p">,</span>
     <span class="s2">"macro_recall"</span><span class="p">:</span> <span class="n">macro_r</span><span class="p">,</span>
@@ -9136,14 +9133,10 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [78]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [70]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Visualise the confusion matrix</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfusionMatrixDisplay</span>
-
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">dgm</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 
 <span class="n">ConfusionMatrixDisplay</span><span class="o">.</span><span class="n">from_predictions</span><span class="p">(</span>
     <span class="n">y_test</span><span class="p">,</span>
@@ -9156,8 +9149,8 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Normalised confusion matrix"</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">dgm</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -9183,8 +9176,7 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The confusion matrix visually compares the actual complaint categories with the categories predicted by the model. The diagonal cells represent correct predictions, while the other cells represent incorrect predictions. The results help identify which financial categories are difficult to distinguish. In particular, credit reporting and debt collection show considerable overlap in their complaint language.</p>
-<p>the diagonal cells represent correct classifications and off-diagonal cells represent errors</p>
+<p>The confusion matrix showed strong classification performance, because most complaints are predicted correctly. However, credit reporting and debt collection are somehow confused due to similar complaint language.</p>
 </div>
 </div>
 </div>
@@ -9204,13 +9196,13 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [79]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [71]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">error_table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">error_table</span> <span class="o">=</span> <span class="n">pnda</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"text"</span><span class="p">:</span> <span class="n">X_test</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
     <span class="s2">"actual"</span><span class="p">:</span> <span class="n">y_test</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="s2">"predicted"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y_pred</span><span class="p">)</span>
+    <span class="s2">"predicted"</span><span class="p">:</span> <span class="n">pnda</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y_pred</span><span class="p">)</span>
 <span class="p">})</span>
 
 <span class="n">error_table</span> <span class="o">=</span> <span class="n">error_table</span><span class="p">[</span>
@@ -9467,7 +9459,7 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Result:</strong></p>
-<p>The model incorrectly classifies 3,428 complaints out of 24,861 test records, representing approximately 13.79%. The most common error is classifying credit reporting complaints as debt collection, which occurs 616 times. The reverse error occurs 504 times. This suggests that some complaints in these categories contain similar information, making them difficult for the model to distinguish. These findings show why human review is still important, particularly for complaints involving credit reports and debt collection.</p>
+<p>The model incorrectly classifies 3428 complaints out of 24861 test records, representing approximately 13.79%. The most common error is classifying credit reporting complaints as debt collection, which occurs 616 times. The reverse error occurs 504 times. This suggests that some complaints in these categories contain similar information, making them difficult for the model to distinguish.</p>
 </div>
 </div>
 </div>
@@ -9487,15 +9479,13 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [80]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [72]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span><span class="p">,</span> <span class="n">StratifiedGroupKFold</span>
-
-<span class="n">lr_pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">lr_pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">([</span>
     <span class="p">(</span><span class="s2">"tfidf"</span><span class="p">,</span> <span class="n">TfidfVectorizer</span><span class="p">(</span>
-        <span class="n">max_features</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span>
         <span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="n">max_features</span><span class="o">=</span><span class="mi">50000</span><span class="p">,</span>
         <span class="n">min_df</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
         <span class="n">sublinear_tf</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)),</span>
@@ -9511,8 +9501,9 @@ mortgages_and_loans       0.85      0.87      0.86      3720
 
 <span class="n">tuning_cv</span> <span class="o">=</span> <span class="n">StratifiedGroupKFold</span><span class="p">(</span>
     <span class="n">n_splits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
-    <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+    <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span>
+
 <span class="p">)</span>
 
 <span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span>
@@ -9607,6 +9598,20 @@ GridSearchCV tested three regularisation values (0.25, 1.0 and 4.0) for Logistic
 <p>The dataset was cleaned by removing duplicate records and excluding complaints with conflicting product labels. TF-IDF was then used to convert the complaint text into numerical features. Four approaches were compared: a majority baseline, Naive Bayes, Logistic Regression and Linear SVM.</p>
 <p>Linear SVM achieved the best cross-validation macro-F1 score of 0.8446. On the separate test dataset, it achieved 86.21% accuracy and a macro-F1 score of 0.8470. The most common classification errors occurred between credit reporting and debt collection.</p>
 <p>The results indicate that complaint text contains useful information for predicting product categories. However, the model does not classify every complaint correctly and should not make final routing decisions without staff verification. Further testing with new complaints and a practical pilot would be necessary before using the system in a real financial organisation.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bcd6f867">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
 </div>
 </div>
 </div>
